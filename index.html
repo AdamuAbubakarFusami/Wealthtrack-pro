@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WealthTrack Pro | Asset & Finance Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./wealth.css">
+</head>
+<body>
+    <!-- Mobile Toggle -->
+    <div class="mobile-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-chart-line"></i>    Fusami WealthTrack
+        </div>
+        
+        <div class="nav-menu">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="#" class="nav-item" data-page="assets">
+                <i class="fas fa-building"></i> Assets & Properties
+            </a>
+            <a href="#" class="nav-item" data-page="transactions">
+                <i class="fas fa-exchange-alt"></i> Transactions
+            </a>
+            <a href="#" class="nav-item" data-page="reports">
+                <i class="fas fa-chart-pie"></i> Reports
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Page (Default) -->
+        <div class="page active" id="dashboardPage">
+            <!-- Header -->
+            <div class="header fade-in">
+                <div class="welcome-section">
+                    <h1>Welcome back, Alhaji Abubakar Fusami!</h1>
+                    <div class="date-time" id="currentDateTime">
+                        <!-- Date and time will be updated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid fade-in">
+                <div class="stat-card income">
+                    <i class="fas fa-money-bill-wave stat-icon"></i>
+                    <div class="stat-value" id="totalIncome">₦ 0</div>
+                    <div class="stat-title">Total Monthly Income</div>
+                </div>
+                
+                <div class="stat-card expense">
+                    <i class="fas fa-shopping-cart stat-icon"></i>
+                    <div class="stat-value" id="totalExpenses">₦ 0</div>
+                    <div class="stat-title">Total Monthly Expenses</div>
+                </div>
+                
+                <div class="stat-card assets">
+                    <i class="fas fa-landmark stat-icon"></i>
+                    <div class="stat-value" id="totalAssets">₦ 0</div>
+                    <div class="stat-title">Total Assets Value</div>
+                </div>
+                
+                <div class="stat-card networth">
+                    <i class="fas fa-chart-line stat-icon"></i>
+                    <div class="stat-value" id="netWorth">₦ 0</div>
+                    <div class="stat-title">Net Worth</div>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="main-grid">
+                <!-- Left Column -->
+                <div class="left-column">
+                    <!-- Recent Transactions -->
+                    <div class="table-container fade-in">
+                        <div class="table-header">
+                            <h3>Recent Transactions</h3>
+                            <button class="btn btn-primary" onclick="openAddTransactionModal()">
+                                <i class="fas fa-plus"></i> Add Transaction
+                            </button>
+                        </div>
+                        <table id="transactionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Transactions will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Assets Summary -->
+                    <div class="table-container fade-in">
+                        <div class="table-header">
+                            <h3>Assets Overview</h3>
+                            <button class="btn btn-success" onclick="openAddAssetModal()">
+                                <i class="fas fa-plus"></i> Add Asset
+                            </button>
+                        </div>
+                        <table id="assetsTable">
+                            <thead>
+                                <tr>
+                                    <th>Asset Name</th>
+                                    <th>Type</th>
+                                    <th>Value</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Assets will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="right-column">
+                    <!-- Financial Summary -->
+                    <div class="form-container fade-in">
+                        <h3 style="margin-bottom: 20px;">Financial Summary</h3>
+                        <div class="form-group">
+                            <label>Cash Flow (This Month)</label>
+                            <div class="chart-placeholder" id="cashFlowChart">
+                                <i class="fas fa-chart-bar" style="font-size: 48px; color: #ddd;"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Quick Actions</label>
+                            <div style="display: grid; gap: 10px;">
+                                <button class="btn btn-primary" onclick="recordIncome()">
+                                    <i class="fas fa-money-bill-wave"></i> Record Income
+                                </button>
+                                <button class="btn btn-danger" onclick="recordExpense()">
+                                    <i class="fas fa-shopping-cart"></i> Record Expense
+                                </button>
+                                <button class="btn btn-success" onclick="generateReport()">
+                                    <i class="fas fa-file-pdf"></i> Generate Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="table-container fade-in">
+                        <h3 style="margin-bottom: 20px;">Recent Activity</h3>
+                        <ul class="activity-list" id="activityList">
+                            <!-- Activities will be loaded here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assets Page -->
+        <div class="page" id="assetsPage">
+            <div class="header">
+                <h1>Assets & Properties Management</h1>
+            </div>
+
+            <div class="table-container fade-in">
+                <div class="table-header">
+                    <h3>All Assets</h3>
+                    <button class="btn btn-success" onclick="openAddAssetModal()">
+                        <i class="fas fa-plus"></i> Add New Asset
+                    </button>
+                </div>
+                <table id="allAssetsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Location</th>
+                            <th>Purchase Date</th>
+                            <th>Purchase Price</th>
+                            <th>Current Value</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- All assets will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="form-container fade-in">
+                <h3>Assets Value Summary</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Total Real Estate Value</label>
+                        <div class="stat-value" id="realEstateTotal">₦ 0</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Business Value</label>
+                        <div class="stat-value" id="businessTotal">₦ 0</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Vehicles Value</label>
+                        <div class="stat-value" id="vehiclesTotal">₦ 0</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Other Assets Value</label>
+                        <div class="stat-value" id="othersTotal">₦ 0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Page -->
+        <div class="page" id="transactionsPage">
+            <div class="header">
+                <h1>Financial Transactions</h1>
+            </div>
+
+            <div class="form-container fade-in" style="margin-bottom: 20px;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Filter by Date</label>
+                        <input type="month" id="filterMonth" class="form-control" onchange="filterTransactions()">
+                    </div>
+                    <div class="form-group">
+                        <label>Filter by Type</label>
+                        <select id="filterType" class="form-control" onchange="filterTransactions()">
+                            <option value="all">All Types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container fade-in">
+                <div class="table-header">
+                    <h3>All Transactions</h3>
+                    <button class="btn btn-primary" onclick="openAddTransactionModal()">
+                        <i class="fas fa-plus"></i> Add Transaction
+                    </button>
+                </div>
+                <table id="allTransactionsTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- All transactions will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Transaction Modal -->
+    <div class="modal" id="addTransactionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Transaction</h2>
+                <button class="close-modal" onclick="closeModal('addTransactionModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="transactionForm" onsubmit="saveTransaction(event)">
+                    <div class="form-group">
+                        <label>Transaction Type</label>
+                        <select id="transactionType" class="form-control" required>
+                            <option value="">Select Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Amount (₦)</label>
+                            <input type="number" id="transactionAmount" class="form-control" 
+                                   placeholder="0.00" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="transactionDate" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="transactionDescription" class="form-control" 
+                               placeholder="Enter description" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="transactionCategory" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="salary">Salary</option>
+                            <option value="business">Business Income</option>
+                            <option value="rental">Rental Income</option>
+                            <option value="other-income">Other Income</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="purchases">Purchases</option>
+                            <option value="other-expense">Other Expenses</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Notes (Optional)</label>
+                        <textarea id="transactionNotes" class="form-control" rows="3"></textarea>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                        <button type="button" class="btn" onclick="closeModal('addTransactionModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Asset Modal -->
+    <div class="modal" id="addAssetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Asset</h2>
+                <button class="close-modal" onclick="closeModal('addAssetModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="assetForm" onsubmit="saveAsset(event)">
+                    <div class="form-group">
+                        <label>Asset Type</label>
+                        <select id="assetType" class="form-control" required onchange="updateAssetFields()">
+                            <option value="">Select Type</option>
+                            <option value="real-estate">Real Estate</option>
+                            <option value="business">Business</option>
+                            <option value="vehicle">Vehicle</option>
+                            <option value="equipment">Equipment</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Asset Name</label>
+                        <input type="text" id="assetName" class="form-control" placeholder="Enter asset name" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Purchase Date</label>
+                            <input type="date" id="purchaseDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Purchase Price (₦)</label>
+                            <input type="number" id="purchasePrice" class="form-control" placeholder="0.00" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Current Value (₦)</label>
+                        <input type="number" id="currentValue" class="form-control" placeholder="0.00" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Location/Address</label>
+                        <input type="text" id="assetLocation" class="form-control" placeholder="Enter location" required>
+                    </div>
+                    
+                    <div id="additionalFields">
+                        <!-- Additional fields will be loaded based on asset type -->
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="assetStatus" class="form-control" required>
+                            <option value="active">Active</option>
+                            <option value="rented">Rented</option>
+                            <option value="sold">Sold</option>
+                            <option value="maintenance">Under Maintenance</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Notes (Optional)</label>
+                        <textarea id="assetNotes" class="form-control" rows="3"></textarea>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                        <button type="button" class="btn" onclick="closeModal('addAssetModal')">Cancel</button>
+                        <button type="submit" class="btn btn-success">Save Asset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Record Income Modal -->
+    <div class="modal" id="quickIncomeModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Record Quick Income</h2>
+                <button class="close-modal" onclick="closeModal('quickIncomeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Amount (₦)</label>
+                    <input type="number" id="quickIncomeAmount" class="form-control" 
+                           placeholder="0.00" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Source</label>
+                    <input type="text" id="quickIncomeSource" class="form-control" 
+                           placeholder="Source of income" required>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="saveQuickIncome()">
+                    Record Income
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Record Expense Modal -->
+    <div class="modal" id="quickExpenseModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Record Quick Expense</h2>
+                <button class="close-modal" onclick="closeModal('quickExpenseModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Amount (₦)</label>
+                    <input type="number" id="quickExpenseAmount" class="form-control" 
+                           placeholder="0.00" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="quickExpenseDesc" class="form-control" 
+                           placeholder="What did you spend on?" required>
+                </div>
+                <button class="btn btn-danger" style="width: 100%;" onclick="saveQuickExpense()">
+                    Record Expense
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample Data Storage (In real app, use backend database)
+        let transactions = [
+            {
+                id: 1,
+                date: '2024-01-15',
+                description: 'Shop Rent - Kano Mall',
+                category: 'rental',
+                amount: 150000,
+                type: 'income',
+                notes: 'Monthly shop rental income'
+            },
+            {
+                id: 2,
+                date: '2024-01-10',
+                description: 'House Maintenance',
+                category: 'maintenance',
+                amount: 25000,
+                type: 'expense',
+                notes: 'Repair works at Sabon Gari house'
+            },
+            {
+                id: 3,
+                date: '2024-01-05',
+                description: 'Clothing Store Sales',
+                category: 'business',
+                amount: 320000,
+                type: 'income',
+                notes: 'Monthly sales from clothing store'
+            }
+        ];
+
+        let assets = [
+            {
+                id: 1,
+                name: 'Sabon Gari House',
+                type: 'real-estate',
+                location: 'Sabon Gari, Kano',
+                purchaseDate: '2015-03-15',
+                purchasePrice: 5000000,
+                currentValue: 15000000,
+                status: 'rented',
+                monthlyRent: 150000,
+                rooms: 4,
+                notes: '4-bedroom duplex'
+            },
+            {
+                id: 2,
+                name: 'Clothing Store',
+                type: 'business',
+                location: 'Kano City Mall',
+                purchaseDate: '2020-07-10',
+                purchasePrice: 2000000,
+                currentValue: 3500000,
+                status: 'active',
+                monthlyIncome: 320000,
+                employees: 3,
+                notes: 'Fashion and clothing business'
+            },
+            {
+                id: 3,
+                name: 'Toyota Hilux',
+                type: 'vehicle',
+                location: 'Bajoga',
+                purchaseDate: '2022-01-20',
+                purchasePrice: 8000000,
+                currentValue: 6500000,
+                status: 'active',
+                model: '2022 Hilux',
+                plateNumber: 'KN-123-ABC',
+                notes: 'Business vehicle'
+            }
+        ];
+
+        let activities = [
+            {
+                id: 1,
+                type: 'income',
+                description: 'Shop rent received',
+                amount: 150000,
+                date: '2024-01-15',
+                time: '10:30 AM'
+            },
+            {
+                id: 2,
+                type: 'expense',
+                description: 'Maintenance expense',
+                amount: 25000,
+                date: '2024-01-10',
+                time: '02:15 PM'
+            },
+            {
+                id: 3,
+                type: 'asset',
+                description: 'New vehicle added',
+                asset: 'Toyota Hilux',
+                date: '2024-01-05',
+                time: '09:00 AM'
+            }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date
+            const now = new Date();
+            document.getElementById('transactionDate').valueAsDate = now;
+            document.getElementById('purchaseDate').valueAsDate = now;
+            document.getElementById('filterMonth').value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+            
+            // Update date and time
+            updateDateTime();
+            setInterval(updateDateTime, 60000); // Update every minute
+            
+            // Load initial data
+            loadDashboardData();
+            loadTransactions();
+            loadAssets();
+            loadActivities();
+            
+            // Setup event listeners
+            setupNavigation();
+            setupMobileToggle();
+        });
+
+        // Update current date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('currentDateTime').textContent = 
+                now.toLocaleDateString('en-US', options);
+        }
+
+        // Load dashboard data
+        function loadDashboardData() {
+            // Calculate totals
+            const totalIncome = transactions
+                .filter(t => t.type === 'income')
+                .reduce((sum, t) => sum + t.amount, 0);
+                
+            const totalExpenses = transactions
+                .filter(t => t.type === 'expense')
+                .reduce((sum, t) => sum + t.amount, 0);
+                
+            const totalAssets = assets
+                .reduce((sum, a) => sum + a.currentValue, 0);
+                
+            const netWorth = totalIncome - totalExpenses + totalAssets;
+            
+            // Update display
+            document.getElementById('totalIncome').textContent = formatCurrency(totalIncome);
+            document.getElementById('totalExpenses').textContent = formatCurrency(totalExpenses);
+            document.getElementById('totalAssets').textContent = formatCurrency(totalAssets);
+            document.getElementById('netWorth').textContent = formatCurrency(netWorth);
+        }
+
+        // Load transactions table
+        function loadTransactions() {
+            const tbody = document.querySelector('#transactionsTable tbody');
+            tbody.innerHTML = '';
+            
+            // Show only recent 5 transactions
+            const recentTransactions = transactions.slice(0, 5);
+            
+            recentTransactions.forEach(transaction => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatDate(transaction.date)}</td>
+                    <td>${transaction.description}</td>
+                    <td><span class="category-badge category-${transaction.category}">${formatCategory(transaction.category)}</span></td>
+                    <td style="color: ${transaction.type === 'income' ? 'green' : 'red'}; font-weight: bold;">
+                        ${transaction.type === 'income' ? '+' : '-'}${formatCurrency(transaction.amount)}
+                    </td>
+                    <td><span class="status-badge status-${transaction.type === 'income' ? 'active' : 'sold'}">${transaction.type === 'income' ? 'Income' : 'Expense'}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Load all transactions for transactions page
+            loadAllTransactions();
+        }
+
+        // Load all transactions
+        function loadAllTransactions() {
+            const tbody = document.querySelector('#allTransactionsTable tbody');
+            tbody.innerHTML = '';
+            
+            transactions.forEach(transaction => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatDate(transaction.date)}</td>
+                    <td>${transaction.description}</td>
+                    <td><span class="category-badge category-${transaction.category}">${formatCategory(transaction.category)}</span></td>
+                    <td style="color: ${transaction.type === 'income' ? 'green' : 'red'}; font-weight: bold;">
+                        ${transaction.type === 'income' ? '+' : '-'}${formatCurrency(transaction.amount)}
+                    </td>
+                    <td><span class="status-badge status-${transaction.type === 'income' ? 'active' : 'sold'}">${transaction.type === 'income' ? 'Income' : 'Expense'}</span></td>
+                    <td>
+                        <button class="btn" style="padding: 5px 10px; font-size: 12px;" onclick="editTransaction(${transaction.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="deleteTransaction(${transaction.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Load assets table
+        function loadAssets() {
+            const tbody = document.querySelector('#assetsTable tbody');
+            tbody.innerHTML = '';
+            
+            // Show only recent 5 assets
+            const recentAssets = assets.slice(0, 5);
+            
+            recentAssets.forEach(asset => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${asset.name}</td>
+                    <td><span class="category-badge category-${asset.type}">${formatAssetType(asset.type)}</span></td>
+                    <td style="font-weight: bold;">${formatCurrency(asset.currentValue)}</td>
+                    <td><span class="status-badge status-${asset.status}">${formatStatus(asset.status)}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Load all assets for assets page
+            loadAllAssets();
+            
+            // Update asset totals
+            updateAssetTotals();
+        }
+
+        // Load all assets
+        function loadAllAssets() {
+            const tbody = document.querySelector('#allAssetsTable tbody');
+            tbody.innerHTML = '';
+            
+            assets.forEach(asset => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${asset.name}</td>
+                    <td><span class="category-badge category-${asset.type}">${formatAssetType(asset.type)}</span></td>
+                    <td>${asset.location}</td>
+                    <td>${formatDate(asset.purchaseDate)}</td>
+                    <td>${formatCurrency(asset.purchasePrice)}</td>
+                    <td style="font-weight: bold;">${formatCurrency(asset.currentValue)}</td>
+                    <td><span class="status-badge status-${asset.status}">${formatStatus(asset.status)}</span></td>
+                    <td>
+                        <button class="btn" style="padding: 5px 10px; font-size: 12px;" onclick="editAsset(${asset.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="deleteAsset(${asset.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Load activities
+        function loadActivities() {
+            const activityList = document.getElementById('activityList');
+            activityList.innerHTML = '';
+            
+            activities.forEach(activity => {
+                const item = document.createElement('li');
+                item.className = 'activity-item';
+                
+                let icon = '';
+                let color = '';
+                
+                switch(activity.type) {
+                    case 'income':
+                        icon = 'fa-money-bill-wave';
+                        color = 'green';
+                        break;
+                    case 'expense':
+                        icon = 'fa-shopping-cart';
+                        color = 'red';
+                        break;
+                    case 'asset':
+                        icon = 'fa-building';
+                        color = 'blue';
+                        break;
+                }
+                
+                item.innerHTML = `
+                    <div class="activity-icon" style="color: ${color};">
+                        <i class="fas ${icon}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>${activity.description}</h4>
+                        ${activity.amount ? `<p>${formatCurrency(activity.amount)}</p>` : ''}
+                        ${activity.asset ? `<p>${activity.asset}</p>` : ''}
+                        <div class="activity-time">${formatDate(activity.date)} at ${activity.time}</div>
+                    </div>
+                `;
+                activityList.appendChild(item);
+            });
+        }
+
+        // Update asset totals
+        function updateAssetTotals() {
+            const realEstateTotal = assets
+                .filter(a => a.type === 'real-estate')
+                .reduce((sum, a) => sum + a.currentValue, 0);
+                
+            const businessTotal = assets
+                .filter(a => a.type === 'business')
+                .reduce((sum, a) => sum + a.currentValue, 0);
+                
+            const vehiclesTotal = assets
+                .filter(a => a.type === 'vehicle')
+                .reduce((sum, a) => sum + a.currentValue, 0);
+                
+            const othersTotal = assets
+                .filter(a => a.type === 'equipment' || a.type === 'other')
+                .reduce((sum, a) => sum + a.currentValue, 0);
+            
+            document.getElementById('realEstateTotal').textContent = formatCurrency(realEstateTotal);
+            document.getElementById('businessTotal').textContent = formatCurrency(businessTotal);
+            document.getElementById('vehiclesTotal').textContent = formatCurrency(vehiclesTotal);
+            document.getElementById('othersTotal').textContent = formatCurrency(othersTotal);
+        }
+
+        // Open modal functions
+        function openAddTransactionModal() {
+            document.getElementById('addTransactionModal').style.display = 'flex';
+        }
+
+        function openAddAssetModal() {
+            document.getElementById('addAssetModal').style.display = 'flex';
+        }
+
+        function recordIncome() {
+            document.getElementById('quickIncomeModal').style.display = 'flex';
+        }
+
+        function recordExpense() {
+            document.getElementById('quickExpenseModal').style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Save transaction
+        function saveTransaction(event) {
+            event.preventDefault();
+            
+            const transaction = {
+                id: transactions.length + 1,
+                date: document.getElementById('transactionDate').value,
+                description: document.getElementById('transactionDescription').value,
+                category: document.getElementById('transactionCategory').value,
+                amount: parseFloat(document.getElementById('transactionAmount').value),
+                type: document.getElementById('transactionType').value,
+                notes: document.getElementById('transactionNotes').value
+            };
+            
+            transactions.unshift(transaction); // Add to beginning
+            
+            // Add activity
+            const now = new Date();
+            activities.unshift({
+                id: activities.length + 1,
+                type: transaction.type,
+                description: transaction.description,
+                amount: transaction.amount,
+                date: now.toISOString().split('T')[0],
+                time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            
+            // Update UI
+            loadDashboardData();
+            loadTransactions();
+            loadActivities();
+            
+            // Close modal and reset form
+            closeModal('addTransactionModal');
+            document.getElementById('transactionForm').reset();
+            document.getElementById('transactionDate').valueAsDate = new Date();
+            
+            alert('Transaction saved successfully!');
+        }
+
+        // Save quick income
+        function saveQuickIncome() {
+            const amount = parseFloat(document.getElementById('quickIncomeAmount').value);
+            const source = document.getElementById('quickIncomeSource').value;
+            
+            if (!amount || !source) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            const transaction = {
+                id: transactions.length + 1,
+                date: new Date().toISOString().split('T')[0],
+                description: source,
+                category: 'other-income',
+                amount: amount,
+                type: 'income',
+                notes: 'Quick income record'
+            };
+            
+            transactions.unshift(transaction);
+            
+            // Add activity
+            const now = new Date();
+            activities.unshift({
+                id: activities.length + 1,
+                type: 'income',
+                description: source,
+                amount: amount,
+                date: now.toISOString().split('T')[0],
+                time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            
+            // Update UI
+            loadDashboardData();
+            loadTransactions();
+            loadActivities();
+            
+            // Close modal and reset
+            closeModal('quickIncomeModal');
+            document.getElementById('quickIncomeAmount').value = '';
+            document.getElementById('quickIncomeSource').value = '';
+            
+            alert('Income recorded successfully!');
+        }
+
+        // Save quick expense
+        function saveQuickExpense() {
+            const amount = parseFloat(document.getElementById('quickExpenseAmount').value);
+            const description = document.getElementById('quickExpenseDesc').value;
+            
+            if (!amount || !description) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            const transaction = {
+                id: transactions.length + 1,
+                date: new Date().toISOString().split('T')[0],
+                description: description,
+                category: 'other-expense',
+                amount: amount,
+                type: 'expense',
+                notes: 'Quick expense record'
+            };
+            
+            transactions.unshift(transaction);
+            
+            // Add activity
+            const now = new Date();
+            activities.unshift({
+                id: activities.length + 1,
+                type: 'expense',
+                description: description,
+                amount: amount,
+                date: now.toISOString().split('T')[0],
+                time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            
+            // Update UI
+            loadDashboardData();
+            loadTransactions();
+            loadActivities();
+            
+            // Close modal and reset
+            closeModal('quickExpenseModal');
+            document.getElementById('quickExpenseAmount').value = '';
+            document.getElementById('quickExpenseDesc').value = '';
+            
+            alert('Expense recorded successfully!');
+        }
+
+        // Save asset
+        function saveAsset(event) {
+            event.preventDefault();
+            
+            const asset = {
+                id: assets.length + 1,
+                name: document.getElementById('assetName').value,
+                type: document.getElementById('assetType').value,
+                location: document.getElementById('assetLocation').value,
+                purchaseDate: document.getElementById('purchaseDate').value,
+                purchasePrice: parseFloat(document.getElementById('purchasePrice').value),
+                currentValue: parseFloat(document.getElementById('currentValue').value),
+                status: document.getElementById('assetStatus').value,
+                notes: document.getElementById('assetNotes').value
+            };
+            
+            // Add additional fields based on type
+            const additionalFields = document.querySelectorAll('#additionalFields input, #additionalFields select');
+            additionalFields.forEach(field => {
+                asset[field.id] = field.type === 'number' ? parseFloat(field.value) : field.value;
+            });
+            
+            assets.unshift(asset);
+            
+            // Add activity
+            const now = new Date();
+            activities.unshift({
+                id: activities.length + 1,
+                type: 'asset',
+                description: `New asset added: ${asset.name}`,
+                asset: asset.name,
+                date: now.toISOString().split('T')[0],
+                time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            
+            // Update UI
+            loadDashboardData();
+            loadAssets();
+            loadActivities();
+            
+            // Close modal and reset form
+            closeModal('addAssetModal');
+            document.getElementById('assetForm').reset();
+            document.getElementById('purchaseDate').valueAsDate = new Date();
+            document.getElementById('additionalFields').innerHTML = '';
+            
+            alert('Asset saved successfully!');
+        }
+
+        // Update asset fields based on type
+        function updateAssetFields() {
+            const type = document.getElementById('assetType').value;
+            const additionalFields = document.getElementById('additionalFields');
+            additionalFields.innerHTML = '';
+            
+            if (type === 'real-estate') {
+                additionalFields.innerHTML = `
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Monthly Rent (₦)</label>
+                            <input type="number" id="monthlyRent" class="form-control" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Rooms</label>
+                            <input type="number" id="rooms" class="form-control" placeholder="0" min="0">
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'business') {
+                additionalFields.innerHTML = `
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Monthly Income (₦)</label>
+                            <input type="number" id="monthlyIncome" class="form-control" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Employees</label>
+                            <input type="number" id="employees" class="form-control" placeholder="0" min="0">
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'vehicle') {
+                additionalFields.innerHTML = `
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Model</label>
+                            <input type="text" id="model" class="form-control" placeholder="e.g., Toyota Hilux 2022">
+                        </div>
+                        <div class="form-group">
+                            <label>Plate Number</label>
+                            <input type="text" id="plateNumber" class="form-control" placeholder="e.g., KN-123-ABC">
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Filter transactions
+        function filterTransactions() {
+            const month = document.getElementById('filterMonth').value;
+            const type = document.getElementById('filterType').value;
+            
+            const filtered = transactions.filter(transaction => {
+                const transactionMonth = transaction.date.substring(0, 7); // Get YYYY-MM
+                const matchesMonth = !month || transactionMonth === month;
+                const matchesType = type === 'all' || transaction.type === type;
+                return matchesMonth && matchesType;
+            });
+            
+            const tbody = document.querySelector('#allTransactionsTable tbody');
+            tbody.innerHTML = '';
+            
+            filtered.forEach(transaction => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatDate(transaction.date)}</td>
+                    <td>${transaction.description}</td>
+                    <td><span class="category-badge category-${transaction.category}">${formatCategory(transaction.category)}</span></td>
+                    <td style="color: ${transaction.type === 'income' ? 'green' : 'red'}; font-weight: bold;">
+                        ${transaction.type === 'income' ? '+' : '-'}${formatCurrency(transaction.amount)}
+                    </td>
+                    <td><span class="status-badge status-${transaction.type === 'income' ? 'active' : 'sold'}">${transaction.type === 'income' ? 'Income' : 'Expense'}</span></td>
+                    <td>
+                        <button class="btn" style="padding: 5px 10px; font-size: 12px;" onclick="editTransaction(${transaction.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="deleteTransaction(${transaction.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Edit transaction
+        function editTransaction(id) {
+            const transaction = transactions.find(t => t.id === id);
+            if (!transaction) return;
+            
+            // Pre-fill the form
+            document.getElementById('transactionType').value = transaction.type;
+            document.getElementById('transactionAmount').value = transaction.amount;
+            document.getElementById('transactionDate').value = transaction.date;
+            document.getElementById('transactionDescription').value = transaction.description;
+            document.getElementById('transactionCategory').value = transaction.category;
+            document.getElementById('transactionNotes').value = transaction.notes || '';
+            
+            // Open modal
+            openAddTransactionModal();
+            
+            // Update save function to handle edit
+            const form = document.getElementById('transactionForm');
+            form.onsubmit = function(event) {
+                event.preventDefault();
+                
+                // Update transaction
+                transaction.type = document.getElementById('transactionType').value;
+                transaction.amount = parseFloat(document.getElementById('transactionAmount').value);
+                transaction.date = document.getElementById('transactionDate').value;
+                transaction.description = document.getElementById('transactionDescription').value;
+                transaction.category = document.getElementById('transactionCategory').value;
+                transaction.notes = document.getElementById('transactionNotes').value;
+                
+                // Update UI
+                loadDashboardData();
+                loadTransactions();
+                loadAllTransactions();
+                
+                // Close modal and reset form
+                closeModal('addTransactionModal');
+                document.getElementById('transactionForm').reset();
+                form.onsubmit = saveTransaction; // Reset to original function
+                
+                alert('Transaction updated successfully!');
+            };
+        }
+
+        // Delete transaction
+        function deleteTransaction(id) {
+            if (confirm('Are you sure you want to delete this transaction?')) {
+                transactions = transactions.filter(t => t.id !== id);
+                loadDashboardData();
+                loadTransactions();
+                loadAllTransactions();
+                alert('Transaction deleted!');
+            }
+        }
+
+        // Edit asset
+        function editAsset(id) {
+            const asset = assets.find(a => a.id === id);
+            if (!asset) return;
+            
+            // Pre-fill the form
+            document.getElementById('assetType').value = asset.type;
+            document.getElementById('assetName').value = asset.name;
+            document.getElementById('purchaseDate').value = asset.purchaseDate;
+            document.getElementById('purchasePrice').value = asset.purchasePrice;
+            document.getElementById('currentValue').value = asset.currentValue;
+            document.getElementById('assetLocation').value = asset.location;
+            document.getElementById('assetStatus').value = asset.status;
+            document.getElementById('assetNotes').value = asset.notes || '';
+            
+            // Update additional fields
+            updateAssetFields();
+            
+            // Fill additional fields
+            setTimeout(() => {
+                if (asset.type === 'real-estate') {
+                    document.getElementById('monthlyRent').value = asset.monthlyRent || '';
+                    document.getElementById('rooms').value = asset.rooms || '';
+                } else if (asset.type === 'business') {
+                    document.getElementById('monthlyIncome').value = asset.monthlyIncome || '';
+                    document.getElementById('employees').value = asset.employees || '';
+                } else if (asset.type === 'vehicle') {
+                    document.getElementById('model').value = asset.model || '';
+                    document.getElementById('plateNumber').value = asset.plateNumber || '';
+                }
+            }, 100);
+            
+            // Open modal
+            openAddAssetModal();
+            
+            // Update save function to handle edit
+            const form = document.getElementById('assetForm');
+            form.onsubmit = function(event) {
+                event.preventDefault();
+                
+                // Update asset
+                asset.name = document.getElementById('assetName').value;
+                asset.type = document.getElementById('assetType').value;
+                asset.location = document.getElementById('assetLocation').value;
+                asset.purchaseDate = document.getElementById('purchaseDate').value;
+                asset.purchasePrice = parseFloat(document.getElementById('purchasePrice').value);
+                asset.currentValue = parseFloat(document.getElementById('currentValue').value);
+                asset.status = document.getElementById('assetStatus').value;
+                asset.notes = document.getElementById('assetNotes').value;
+                
+                // Update additional fields
+                const additionalFields = document.querySelectorAll('#additionalFields input, #additionalFields select');
+                additionalFields.forEach(field => {
+                    asset[field.id] = field.type === 'number' ? parseFloat(field.value) : field.value;
+                });
+                
+                // Update UI
+                loadDashboardData();
+                loadAssets();
+                loadAllAssets();
+                updateAssetTotals();
+                
+                // Close modal and reset form
+                closeModal('addAssetModal');
+                document.getElementById('assetForm').reset();
+                form.onsubmit = saveAsset; // Reset to original function
+                
+                alert('Asset updated successfully!');
+            };
+        }
+
+        // Delete asset
+        function deleteAsset(id) {
+            if (confirm('Are you sure you want to delete this asset?')) {
+                assets = assets.filter(a => a.id !== id);
+                loadDashboardData();
+                loadAssets();
+                loadAllAssets();
+                updateAssetTotals();
+                alert('Asset deleted!');
+            }
+        }
+
+        // Generate report
+        function generateReport() {
+            const reportData = {
+                generated: new Date().toLocaleString(),
+                totalIncome: transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0),
+                totalExpenses: transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0),
+                totalAssets: assets.reduce((sum, a) => sum + a.currentValue, 0),
+                netWorth: 0,
+                transactions: transactions.slice(0, 50), // Last 50 transactions
+                assets: assets
+            };
+            
+            reportData.netWorth = reportData.totalIncome - reportData.totalExpenses + reportData.totalAssets;
+            
+            // Create printable report
+            const reportWindow = window.open('', '_blank');
+            reportWindow.document.write(`
+                <html>
+                <head>
+                    <title>Financial Report - ${new Date().toLocaleDateString()}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 40px; }
+                        h1 { color: #2c3e50; }
+                        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+                        th { background-color: #f8f9fa; }
+                        .total { font-weight: bold; color: #27ae60; }
+                        .negative { color: #e74c3c; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Financial Report</h1>
+                    <p>Generated: ${reportData.generated}</p>
+                    
+                    <h2>Summary</h2>
+                    <table>
+                        <tr><td>Total Income:</td><td>${formatCurrency(reportData.totalIncome)}</td></tr>
+                        <tr><td>Total Expenses:</td><td class="negative">${formatCurrency(reportData.totalExpenses)}</td></tr>
+                        <tr><td>Total Assets Value:</td><td>${formatCurrency(reportData.totalAssets)}</td></tr>
+                        <tr><td class="total">Net Worth:</td><td class="total">${formatCurrency(reportData.netWorth)}</td></tr>
+                    </table>
+                    
+                    <h2>Recent Transactions</h2>
+                    <table>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                        </tr>
+                        ${reportData.transactions.map(t => `
+                            <tr>
+                                <td>${formatDate(t.date)}</td>
+                                <td>${t.description}</td>
+                                <td style="color: ${t.type === 'income' ? 'green' : 'red'}">
+                                    ${t.type === 'income' ? '+' : '-'}${formatCurrency(t.amount)}
+                                </td>
+                                <td>${t.type === 'income' ? 'Income' : 'Expense'}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                    
+                    <h2>Assets</h2>
+                    <table>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Current Value</th>
+                            <th>Status</th>
+                        </tr>
+                        ${reportData.assets.map(a => `
+                            <tr>
+                                <td>${a.name}</td>
+                                <td>${formatAssetType(a.type)}</td>
+                                <td>${formatCurrency(a.currentValue)}</td>
+                                <td>${formatStatus(a.status)}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                </body>
+                </html>
+            `);
+            
+            reportWindow.document.close();
+            reportWindow.print();
+        }
+
+        // Navigation setup
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const pages = document.querySelectorAll('.page');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Update active nav item
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show selected page
+                    const pageId = this.dataset.page + 'Page';
+                    pages.forEach(page => {
+                        page.classList.remove('active');
+                        if (page.id === pageId) {
+                            page.classList.add('active');
+                        }
+                    });
+                    
+                    // Close sidebar on mobile
+                    if (window.innerWidth <= 768) {
+                        document.getElementById('sidebar').classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        // Mobile toggle setup
+        function setupMobileToggle() {
+            const mobileToggle = document.getElementById('mobileToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            mobileToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+            });
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                if (window.innerWidth <= 768) {
+                    const isClickInsideSidebar = sidebar.contains(event.target);
+                    const isClickOnToggle = mobileToggle.contains(event.target);
+                    
+                    if (!isClickInsideSidebar && !isClickOnToggle && sidebar.classList.contains('active')) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        // Helper functions
+        function formatCurrency(amount) {
+            return '₦ ' + amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function formatCategory(category) {
+            const categories = {
+                'salary': 'Salary',
+                'business': 'Business',
+                'rental': 'Rental',
+                'other-income': 'Other Income',
+                'utilities': 'Utilities',
+                'maintenance': 'Maintenance',
+                'purchases': 'Purchases',
+                'other-expense': 'Other Expense'
+            };
+            return categories[category] || category;
+        }
+
+        function formatAssetType(type) {
+            const types = {
+                'real-estate': 'Real Estate',
+                'business': 'Business',
+                'vehicle': 'Vehicle',
+                'equipment': 'Equipment',
+                'other': 'Other'
+            };
+            return types[type] || type;
+        }
+
+        function formatStatus(status) {
+            const statuses = {
+                'active': 'Active',
+                'rented': 'Rented',
+                'sold': 'Sold',
+                'maintenance': 'Maintenance'
+            };
+            return statuses[status] || status;
+        }
+    </script>
+</body>
+</html>
